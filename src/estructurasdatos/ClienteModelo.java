@@ -29,4 +29,20 @@ public class ClienteModelo {
     public void ver_datos() {
         System.out.println("Cedula: " + this.cedula + " | Nombre: " + this.nombre);
     }
+
+    // Sobrescribimos equals para decirle a Java que dos clientes son "iguales"
+    // si tienen la misma cedula, sin importar si ocupan distinto espacio en memoria.
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        
+        ClienteModelo otroCliente = (ClienteModelo) obj;
+        return this.cedula.equals(otroCliente.cedula);
+    }
+
+    @Override
+    public int hashCode() {
+        return cedula.hashCode();
+    }
 }
